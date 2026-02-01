@@ -677,4 +677,191 @@ class LiveTraderGUI:
                     
                     if recent_prices[-1] > recent_prices[-2]:  # Rising
                         bb_metrics = self.calculate_bollinger_metrics()
-                        await self.execute_trade("HIGH-CONF", leader_side, leader_price)
+                        await self.execute_trade("HIGH-CONF", leader_side, leader_price, 0.05, bb_metrics["size_multiplier"])
+                        self.log(f"  [HIGH CONFIDENCE ENTRY] Price: {leader_price:.3f} (≥88%, Rising)", log_to_file=True)
+                        if self.use_bb_sizing:
+                            self.log(f"  [BB Sizing] Position: {bb_metrics['position']:.2f} | Multiplier: {bb_metrics['size_multiplier']:.2f}x", log_to_file=True)
+                        
+                        # Log to CSV
+                        self.log_checkpoint(elapsed, leader_side, leader_price, "TRADE_HIGH-CONF", 
+                                          f"Price ≥0.88 + Rising", cost=min(50.0, self.balance * 0.05))
+                        return  # Exit early, trade executed
+        
+        # Only analyze during scanning window (T+5:00 to T+9:00)
+        if 300 <= elapsed <= 540 and not self.active_trade:
+            # Need at least 3 data points (spanning 60+ seconds) to detect uptrend
+            checkpoint_times = sorted(self.checkpoints.keys())
+            
+            if len(checkpoint_times) >= 3:
+                # Get recent history (last 60-90 seconds)
+                recent_times = [t for t in checkpoint_times if elapsed - t <= 90]
+                
+                if len(recent_times) >= 3:
+                    recent_prices = [self.checkpoints[t] for t in recent_times]
+                    
+                    # Calculate momentum: price change over the period
+                    price_start = recent_prices[0]
+                    price_current = recent_prices[-1]
+                    momentum = price_current - price_start
+                    
+                    # Check for consistency: count consecutive rising samples
+                    consecutive_rises = 0
+                    max_consecutive = 0
+                    for i in range(1, len(recent_prices)):
+                        if recent_prices[i] > recent_prices[i-1]:
+                            consecutive_rises += 1
+                            max_consecutive = max(max_consecutive, consecutive_rises)
+                        else:
+                            consecutive_rises = 0
+                    
+                    # Calculate velocity (acceleration): compare recent vs earlier momentum
+                    if len(recent_times) >= 6:
+                        mid_point = len(recent_times) // 2
+                        early_momentum = recent_prices[mid_point] - recent_prices[0]
+                        late_momentum = recent_prices[-1] - recent_prices[mid_point]
+                        is_accelerating = late_momentum >= early_momentum * 0.8  # Allow slight deceleration
+                    else:
+                        is_accelerating = True  # Not enough data, assume neutral
+                    
+                    # --- UPTREND CRITERIA ---
+                    # 1. Strong momentum: price increased by at least 0.10 (10 cents)
+                    # 2. Consistency: at least 2 consecutive rising samples
+                    # 3. Velocity: maintaining or accelerating
+                    # 4. Standard checks: drift, price caps
+                    
+                    has_strong_momentum = momentum >= 0.10
+                    has_consistency = max_consecutive >= 2
+                    
+                    if (has_strong_momentum and 
+                        has_consistency and 
+                        is_accelerating and
+                        drift > DRIFT_THRESHOLD and 
+                        leader_price < 0.85 and 
+                        leader_price > 0.10):
+                        
+                        # STRONG UPTREND DETECTED - Calculate BB-adjusted position size
+                        bb_metrics = self.calculate_bollinger_metrics()
+                        await self.execute_trade("UPTREND", leader_side, leader_price, 0.20, bb_metrics["size_multiplier"])
+                        self.log(f"  [STRONG UPTREND DETECTED] Momentum: +{momentum:.3f} | Consecutive: {max_consecutive} | History: {recent_prices}", log_to_file=True)
+                        if self.use_bb_sizing:
+                            self.log(f"  [BB Sizing] Position: {bb_metrics['position']:.2f} | Multiplier: {bb_metrics['size_multiplier']:.2f}x", log_to_file=True)
+                        
+                        # Log to CSV
+                        self.log_checkpoint(elapsed, leader_side, leader_price, "TRADE_UPTREND", 
+                                          f"Momentum +{momentum:.3f}, Consecutive {max_consecutive}", 
+                                          cost=min(50.0, self.balance * 0.20))
+                    
+                    # Log near-misses for analysis (every 30 seconds)
+                    elif elapsed % 30 == 0:
+                        reason = []
+                        if not has_strong_momentum: reason.append(f"Weak Momentum ({momentum:+.3f})")
+                        if not has_consistency: reason.append(f"Inconsistent (Max {max_consecutive} rises)")
+                        if not is_accelerating: reason.append("Decelerating")
+                        if drift <= DRIFT_THRESHOLD: reason.append(f"Drift Low ({drift:.4%})")
+                        if leader_price >= 0.85: reason.append(f"Price High ({leader_price:.2f})")
+                        if reason and len(recent_prices) >= 3:
+                            self.log_checkpoint(elapsed, leader_side, leader_price, "SKIP", 
+                                              ", ".join(reason), cost=0)
+
+    async def run(self):
+        """Main GUI run loop"""
+        mode_str = "BB-Weighted" if self.use_bb_sizing else "Fixed Size"
+        self.log(f"Starting GUI Simulator ({mode_str})")
+        self.log(f"Starting Balance: ${self.balance:.2f}")
+        self.log("Calibrating Offset...")
+        await self.fetch_spot_price()
+        self.log(f"Offset: {self.btc_offset:.2f}")
+        
+        # Setup terminal for raw input
+        self.old_settings = termios.tcgetattr(sys.stdin)
+        tty.setcbreak(sys.stdin.fileno())
+        
+        # Clear screen and hide cursor
+        sys.stdout.write(CLEAR + HIDE_CURSOR)
+        sys.stdout.flush()
+        
+        try:
+            while self.is_running:
+                try:
+                    # 1. Window Calculation
+                    now = datetime.now(timezone.utc)
+                    min15 = (now.minute // 15) * 15
+                    start_dt = now.replace(minute=min15, second=0, microsecond=0)
+                    ts_start = int(start_dt.timestamp())
+                    url = f"https://polymarket.com/event/btc-updown-15m-{ts_start}"
+
+                    # 2. Reset on New Window
+                    if url != self.market_url:
+                        if self.market_url != "":
+                            # Settle Previous
+                            await self.settle_window()
+                            
+                        self.market_url = url
+                        self.log(f"NEW WINDOW: {start_dt.strftime('%H:%M')} | {self.market_url}")
+                        
+                        # Reset Data
+                        btc_p = self.market_data["btc_price"]
+                        self.market_data = {
+                            "up_id": None, "down_id": None, 
+                            "up_price": 0.0, "down_price": 0.0,
+                            "btc_price": btc_p, 
+                            "open_price": 0.0,
+                            "start_ts": ts_start, "end_ts": ts_start + 900
+                        }
+                        self.checkpoints = {}
+                        self.active_trade = None
+                        self.strategy_triggered = False
+
+                    # 3. Fetch Data
+                    await self.fetch_spot_price()
+                    await self.fetch_market_data()
+
+                    # 4. Sampling & Strategy
+                    elapsed = int(time.time() - ts_start)
+
+                    if self.market_data["open_price"] > 0:
+                         await self.process_strategy(elapsed)
+
+                    # 5. Process Input
+                    self.process_input()
+                    
+                    # 6. Draw UI
+                    self.draw_ui()
+
+                    # 7. Smart Sleep (Aim for 5s intervals)
+                    await asyncio.sleep(5)
+
+                except KeyboardInterrupt: 
+                    break
+                except Exception as e:
+                    self.log(f"Error: {e}")
+                    await asyncio.sleep(5)
+        finally:
+            # Restore terminal
+            if self.old_settings:
+                termios.tcsetattr(sys.stdin, termios.TCSADRAIN, self.old_settings)
+            sys.stdout.write(SHOW_CURSOR + "\n")
+            sys.stdout.flush()
+            
+            # Close CSV file on exit
+            if self.csv_file:
+                self.csv_file.close()
+                self.log(f"CSV log saved to: {self.csv_filename}")
+
+
+if __name__ == "__main__":
+    try:
+        val = input("Enter Starting Balance [50.0]: ").strip()
+        bal = float(val) if val else 50.0
+        
+        # Ask about BB-based position sizing
+        print("\nPosition Sizing Mode:")
+        print("  1. BB-Weighted (0.5x-1.5x based on volatility)")
+        print("  2. Fixed Size (1.0x always)")
+        bb_choice = input("Select [1]: ").strip()
+        use_bb_sizing = (bb_choice != "2")  # Default to BB-weighted
+        
+        trader = LiveTraderGUI(bal, use_bb_sizing)
+        asyncio.run(trader.run())
+    except KeyboardInterrupt:
+        print("\nSimulator Stopped.")
