@@ -1,0 +1,9 @@
+[11:28:44] Connected to Polymarket (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[11:28:44] Loss State Loaded: 1 consecutive losses. Last Bal: 12.329984
+[11:28:45] Connected to Polymarket (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[11:28:45] NEW WINDOW: 09:15 | https://polymarket.com/event/btc-updown-15m-1769937300
+[11:28:45] WIN DETECTED: Streak reset.
+[11:28:46] OPEN PRICE SET (HIST): 78,674.51
+[11:30:00] NEW WINDOW: 09:30 | https://polymarket.com/event/btc-updown-15m-1769938200
+[11:30:00] Balance Flat. Streak maintained at 0
+[11:30:02] OPEN PRICE SET (LIVE): 78,595.42

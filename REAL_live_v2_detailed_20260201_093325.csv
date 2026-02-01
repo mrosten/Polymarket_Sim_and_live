@@ -1,0 +1,4 @@
+timestamp,elapsed,action,price,balance
+09:35:04,304,SCAN,0.73,15.536364
+09:35:10,310,SCAN,0.77,15.536364
+09:35:16,316,SCAN,0.79,15.536364

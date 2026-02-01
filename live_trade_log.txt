@@ -1,0 +1,19 @@
+[23:28:36] Monitoring: https://polymarket.com/event/btc-updown-15m-1769894100
+[23:28:37] DEBUG: Querying Historical Open for 21:15:00 (TS: 1769894100000)...
+[23:28:38] OPEN PRICE CACHED: 77448.12000000001
+[23:56:19] Monitoring: https://polymarket.com/event/btc-updown-15m-1769895900
+[23:56:21] DEBUG: Querying Historical Open for 21:45:00 (TS: 1769895900000)...
+[23:56:21] OPEN PRICE CACHED: 78086.81999999999
+[14:05:49] CLOB Client Connected (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[14:06:30] CLOB Client Connected (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[14:06:31] Starting Debian GUI Trader...
+[14:15:00] New Market Window
+[14:30:00] New Market Window
+[14:45:00] New Market Window
+[14:53:54] Signal ignored: Price 0.19 too low
+[15:00:00] New Market Window
+[15:15:00] New Market Window
+[15:30:00] New Market Window
+[15:45:00] New Market Window
+[18:20:19] CLOB Client Connected (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[18:20:19] Starting Debian GUI Trader...

@@ -1,0 +1,13 @@
+[11:33:02] Loss State Loaded: 0 consecutive losses. Last Bal: 20.933727
+[11:33:02] Connected to Polymarket (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[11:33:08] NEW WINDOW: 09:30 | https://polymarket.com/event/btc-updown-15m-1769938200
+[11:33:08] Balance Flat. Streak maintained at 0
+[11:33:09] OPEN PRICE SET (HIST): 78,595.41
+[11:36:24] 
+>>> EXECUTING HIGH-CONF BUY: UP <<<
+[11:36:24] Shares: 5.68 | Limit: 0.990 | Est. Cost: $5.62
+[11:36:25] BUY SUCCESS! OrderID: 0xf9a00cb91f17cf8fed824d6640aca152f3c22d9e6b78982613cae0fb90173355
+[11:36:25] Waiting for shares to settle...
+[11:36:30] Shares Confirmed: 5.67 (Attempt 3)
+[11:36:30] Placing Auto-Sell for 5.6664 shares @ 0.99...
+[11:36:30] SELL ORDER PLACED! (TP @ 0.99). OrderID: 0xfdd384ecc00991fa58530bf063f58e4ea62ea193bd0d72cc2b3028e20c73e574

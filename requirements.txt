@@ -1,0 +1,4 @@
+requests
+python-dotenv
+eth-account
+py-clob-client

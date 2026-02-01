@@ -1,0 +1,11 @@
+[10:11:09] Connected to Polymarket (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[10:11:09] NEW WINDOW: 08:00 | https://polymarket.com/event/btc-updown-15m-1769932800
+[10:11:10] OPEN PRICE SET (HIST): 78,257.00
+[10:15:03] NEW WINDOW: 08:15 | https://polymarket.com/event/btc-updown-15m-1769933700
+[10:15:04] OPEN PRICE SET (HIST): 78,360.07
+[10:20:47] 
+>>> EXECUTING HIGH-CONF BUY: DOWN <<<
+[10:20:47] Shares: 2.27 | Limit: 0.990 | Est. Cost: $2.25
+[10:20:48] BUY SUCCESS! OrderID: 0xfd464d36ada5499470e67e42ee4245310781c90c1370ecf1135107ed207b6745
+[10:20:48] Placing Auto-Sell @ 0.99...
+[10:20:48] Trade Exception: PolyApiException[status_code=400, error_message={'error': 'not enough balance / allowance'}]

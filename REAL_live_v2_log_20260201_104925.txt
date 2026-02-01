@@ -1,0 +1,6 @@
+[10:49:25] Connected to Polymarket (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[10:49:25] NEW WINDOW: 08:45 | https://polymarket.com/event/btc-updown-15m-1769935500
+[10:49:27] OPEN PRICE SET (HIST): 78,776.99
+[10:50:13] Loop Error: name 'base_budget' is not defined
+[10:50:18] Loop Error: name 'base_budget' is not defined
+[10:51:09] Loop Error: name 'base_budget' is not defined

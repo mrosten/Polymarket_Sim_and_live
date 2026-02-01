@@ -1,0 +1,48 @@
+[02:49:52] STARTUP | Mode: Fixed Size | Balance: $15.00 | Offset: -86.00
+[02:49:52] NEW WINDOW: 00:45 | https://polymarket.com/event/btc-updown-15m-1769906700
+[02:50:05]   [Scan T+305s] UP @ 0.88
+[02:50:10]   [Scan T+310s] UP @ 0.87
+[02:50:16]   [Scan T+316s] UP @ 0.85
+[02:50:21]   [Scan T+321s] UP @ 0.86
+[02:50:27]   [Scan T+327s] UP @ 0.86
+[02:50:32]   [Scan T+332s] UP @ 0.89
+[02:50:38]   [Scan T+338s] UP @ 0.93
+[02:50:43]   [Scan T+343s] UP @ 0.90
+[02:50:49]   [Scan T+349s] UP @ 0.91
+[02:50:54]   [Scan T+354s] UP @ 0.90
+[02:51:00]   [Scan T+360s] UP @ 0.90
+[02:51:00]   [T+360s NO SIGNAL] Weak Momentum (+0.020), Price High (0.90)
+[02:51:05]   [Scan T+365s] UP @ 0.93
+[02:51:11]   [Scan T+371s] UP @ 0.94
+[02:51:16]   [Scan T+376s] UP @ 0.93
+[02:51:21]   [Scan T+381s] UP @ 0.93
+[02:51:27]   [Scan T+387s] UP @ 0.93
+[02:51:32]   [Scan T+392s] UP @ 0.94
+[02:51:38]   [Scan T+398s] UP @ 0.95
+[02:51:43]   [Scan T+403s] UP @ 0.93
+[02:51:49]   [Scan T+409s] UP @ 0.95
+[02:51:54]   [Scan T+414s] UP @ 0.96
+[02:52:00]   [Scan T+420s] UP @ 0.96
+[02:52:00]   [T+420s NO SIGNAL] Weak Momentum (+0.070), Decelerating, Price High (0.96)
+[02:52:05]   [Scan T+425s] UP @ 0.95
+[02:52:11]   [Scan T+431s] UP @ 0.95
+[02:52:16]   [Scan T+436s] UP @ 0.97
+[02:52:22]   [Scan T+442s] UP @ 0.96
+[02:52:27]   [Scan T+447s] UP @ 0.96
+[02:52:33]   [Scan T+453s] UP @ 0.95
+[02:52:38]   [Scan T+458s] UP @ 0.95
+[02:52:44]   [Scan T+464s] UP @ 0.94
+[02:52:49]   [Scan T+469s] UP @ 0.94
+[02:52:55]   [Scan T+475s] UP @ 0.94
+[02:53:00]   [Scan T+480s] UP @ 0.94
+[02:53:00]   [T+480s NO SIGNAL] Weak Momentum (+0.000), Decelerating, Price High (0.94)
+[02:53:06]   [Scan T+486s] UP @ 0.94
+[02:53:11]   [Scan T+491s] UP @ 0.95
+[02:53:17]   [Scan T+497s] UP @ 0.95
+[02:53:22]   [Scan T+502s] UP @ 0.95
+[02:53:28]   [Scan T+508s] UP @ 0.95
+[02:53:34]   [Scan T+514s] UP @ 0.95
+[02:53:40]   [Scan T+520s] UP @ 0.95
+[02:53:45]   [Scan T+525s] UP @ 0.96
+[02:53:51]   [Scan T+531s] UP @ 0.97
+[02:53:56]   [Scan T+536s] UP @ 0.97

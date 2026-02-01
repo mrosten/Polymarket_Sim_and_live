@@ -1,0 +1,5 @@
+[10:43:39] Connected to Polymarket (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[10:43:39] NEW WINDOW: 08:30 | https://polymarket.com/event/btc-updown-15m-1769934600
+[10:43:41] OPEN PRICE SET (HIST): 78,414.52
+[10:45:01] NEW WINDOW: 08:45 | https://polymarket.com/event/btc-updown-15m-1769935500
+[10:45:02] OPEN PRICE SET (HIST): 78,776.99

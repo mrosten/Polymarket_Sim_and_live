@@ -1,0 +1,2 @@
+[23:26:39] Monitoring: https://polymarket.com/event/btc-updown-15m-1769894100
+[23:26:41] OPEN PRICE CACHED: 77473.49

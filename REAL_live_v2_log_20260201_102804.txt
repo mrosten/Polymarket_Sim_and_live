@@ -1,0 +1,15 @@
+[10:28:04] Connected to Polymarket (Funder: 0x1a8b31f7829f6d82ac574ac6dde32106cdefc905)
+[10:28:04] NEW WINDOW: 08:15 | https://polymarket.com/event/btc-updown-15m-1769933700
+[10:28:06] OPEN PRICE SET (HIST): 78,360.07
+[10:30:05] NEW WINDOW: 08:30 | https://polymarket.com/event/btc-updown-15m-1769934600
+[10:30:06] OPEN PRICE SET (HIST): 78,414.52
+[10:35:37] 
+>>> EXECUTING UPTREND BUY: UP <<<
+[10:35:37] Shares: 7.25 | Limit: 0.990 | Est. Cost: $7.18
+[10:35:38] BUY SUCCESS! OrderID: 0x301caa7b39710334a924cd1561ae03261c6defa35b07d6514fa8825323fd89a3
+[10:35:38] Placing Auto-Sell @ 0.99 (with Retry)...
+[10:35:38] Sell Exception (Retry 1/5): PolyApiException[status_code=400, error_message={'error': 'not enough balance / allowance'}]
+[10:35:40] Sell Exception (Retry 2/5): PolyApiException[status_code=400, error_message={'error': 'not enough balance / allowance'}]
+[10:35:43] Sell Exception (Retry 3/5): PolyApiException[status_code=400, error_message={'error': 'not enough balance / allowance'}]
+[10:35:45] Sell Exception (Retry 4/5): PolyApiException[status_code=400, error_message={'error': 'not enough balance / allowance'}]
+[10:35:47] Sell Exception (Retry 5/5): PolyApiException[status_code=400, error_message={'error': 'not enough balance / allowance'}]
